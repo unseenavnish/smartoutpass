@@ -1,0 +1,30 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "wardens": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+
+    "outpasses": {
+      ".read": "auth != null && root.child('wardens').child(auth.uid).child('active').val() === true",
+
+      "$token": {
+        ".read": "auth != null && (data.child('ownerUid').val() === auth.uid || root.child('wardens').child(auth.uid).child('active').val() === true)",
+
+        ".write": "auth != null && ((!data.exists() && auth.token.firebase.sign_in_provider === 'anonymous' && newData.child('ownerUid').val() === auth.uid && newData.child('status').val() === 'pending' && newData.child('trackingToken').val() === $token && newData.child('requestId').isString() && newData.child('verificationToken').isString() && newData.child('studentName').isString() && newData.child('rollNumber').isString() && newData.child('roomNumber').isString() && newData.child('phoneNumber').isString() && newData.child('destination').isString() && newData.child('reason').isString() && newData.child('returnDate').isString() && newData.child('returnTime').isString() && newData.child('returnAt').isNumber() && newData.child('returnAt').val() > now && newData.child('createdAt').val() === now && newData.child('departureTime').val() === now && newData.childrenCount === 15) || (data.exists() && root.child('wardens').child(auth.uid).child('active').val() === true && data.child('status').val() === 'pending' && (newData.child('status').val() === 'approved' || newData.child('status').val() === 'rejected') && newData.child('reviewedBy').val() === auth.uid && newData.child('reviewedAt').val() === now && newData.childrenCount === 17 && newData.child('requestId').val() === data.child('requestId').val() && newData.child('trackingToken').val() === data.child('trackingToken').val() && newData.child('verificationToken').val() === data.child('verificationToken').val() && newData.child('ownerUid').val() === data.child('ownerUid').val() && newData.child('studentName').val() === data.child('studentName').val() && newData.child('rollNumber').val() === data.child('rollNumber').val() && newData.child('roomNumber').val() === data.child('roomNumber').val() && newData.child('phoneNumber').val() === data.child('phoneNumber').val() && newData.child('destination').val() === data.child('destination').val() && newData.child('reason').val() === data.child('reason').val() && newData.child('departureTime').val() === data.child('departureTime').val() && newData.child('returnDate').val() === data.child('returnDate').val() && newData.child('returnTime').val() === data.child('returnTime').val() && newData.child('returnAt').val() === data.child('returnAt').val() && newData.child('createdAt').val() === data.child('createdAt').val()))"
+      }
+    },
+
+    "publicPasses": {
+      "$token": {
+        ".read": true,
+        ".write": "auth != null && root.child('wardens').child(auth.uid).child('active').val() === true && !data.exists() && newData.child('status').val() === 'approved' && newData.child('requestId').isString() && newData.child('studentName').isString() && newData.child('rollNumber').isString() && newData.child('roomNumber').isString() && newData.child('destination').isString() && newData.child('returnDate').isString() && newData.child('returnTime').isString() && newData.childrenCount === 8"
+      }
+    }
+  }
+}

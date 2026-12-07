@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Hostel Outpass System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            SmartOutpass
+        </div>
+
+        <button class="warden-btn" id="wardenNavBtn" type="button">
+            Warden Login
+        </button>
+
+    </nav>
+
+
+    <!-- HOME SECTION -->
+
+    <section class="hero" id="homeSection">
+
+        <div class="hero-content">
+
+            <span class="badge">
+                ✦ Smart Hostel Management
+            </span>
+
+            <h1>
+                Your Outpass,
+                <span>Made Simple.</span>
+            </h1>
+
+            <p>
+                Apply for hostel outpass, track your request
+                and get your digital QR pass — all in one place.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn" id="applyBtn" type="button">
+                    Apply for Outpass →
+                </button>
+
+                <button class="secondary-btn" id="trackBtn" type="button">
+                    Track Request
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STUDENT FORM -->
+
+    <section class="section hidden" id="applySection">
+
+        <div class="form-card">
+
+            <button class="back-btn" type="button" data-back="homeSection">
+                ← Back
+            </button>
+
+            <h2>Apply for Outpass</h2>
+
+            <p class="subtitle">
+                Fill in your details to submit an outpass request.
+            </p>
+
+            <form id="outpassForm">
+
+                <label for="studentName">Student Name</label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter full name"
+                    maxlength="100"
+                    required
+                >
+
+
+                <label for="rollNumber">Roll Number</label>
+
+                <input
+                    type="text"
+                    id="rollNumber"
+                    placeholder="Enter roll number"
+                    maxlength="30"
+                    required
+                >
+
+
+                <label for="roomNumber">Hostel Room Number</label>
+
+                <input
+                    type="text"
+                    id="roomNumber"
+                    placeholder="Enter room number"
+                    maxlength="20"
+                    required
+                >
+
+
+                <label for="phoneNumber">Mobile Number</label>
+
+                <input
+                    type="tel"
+                    id="phoneNumber"
+                    placeholder="Enter 10-digit mobile number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+
+
+                <label for="destination">Destination</label>
+
+                <input
+                    type="text"
+                    id="destination"
+                    placeholder="Where are you going?"
+                    maxlength="150"
+                    required
+                >
+
+
+                <label for="reason">Reason for Outpass</label>
+
+                <textarea
+                    id="reason"
+                    placeholder="Enter your reason"
+                    maxlength="500"
+                    required
+                ></textarea>
+
+
+                <label for="returnDate">Expected Return Date</label>
+
+                <input
+                    type="date"
+                    id="returnDate"
+                    required
+                >
+
+
+                <label for="returnTime">Expected Return Time</label>
+
+                <input
+                    type="time"
+                    id="returnTime"
+                    required
+                >
+
+                <p class="input-note">
+                    Select when you will come back to the hostel.
+                    Departure time will be recorded automatically.
+                </p>
+
+
+                <button type="submit" class="primary-btn full-btn">
+                    Submit Request →
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- REQUEST SUCCESS -->
+
+    <section class="section hidden" id="successSection">
+
+        <div class="form-card center">
+
+            <div class="success-icon">✓</div>
+
+            <h2>Request Submitted!</h2>
+
+            <p>
+                Your outpass request has been submitted.
+                Save your Request ID.
+            </p>
+
+            <div class="request-id-box">
+
+                <span>Your Request ID</span>
+
+                <h1 id="generatedID">------</h1>
+
+            </div>
+
+            <button class="primary-btn full-btn"
+                    id="successTrackBtn"
+                    type="button">
+                Track My Request
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRACK REQUEST -->
+
+    <section class="section hidden" id="trackSection">
+
+        <div class="form-card center">
+
+            <button class="back-btn" type="button" data-back="homeSection">
+                ← Back
+            </button>
+
+            <h2>Track Your Outpass</h2>
+
+            <p class="subtitle">
+                Enter your Request ID to check the current status.
+            </p>
+
+            <form id="trackForm">
+
+                <input
+                    type="text"
+                    id="trackID"
+                    placeholder="Enter 6-character Request ID"
+                    maxlength="6"
+                    minlength="6"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" class="primary-btn full-btn">
+                    Check Status
+                </button>
+
+            </form>
+
+            <div id="statusResult" aria-live="polite"></div>
+
+            <div id="qrContainer" class="hidden">
+
+                <h3>Your Digital Outpass</h3>
+
+                <div id="qrcode"></div>
+
+                <p>Show this QR code at the hostel gate.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WARDEN LOGIN -->
+
+    <section class="section hidden" id="wardenLoginSection">
+
+        <div class="form-card">
+
+            <button class="back-btn" type="button" data-back="homeSection">
+                ← Back
+            </button>
+
+            <h2>Warden Login</h2>
+
+            <p class="subtitle">
+                Authorized hostel staff only.
+            </p>
+
+            <form id="wardenLoginForm">
+
+                <label for="wardenEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="wardenEmail"
+                    placeholder="Enter registered email"
+                    autocomplete="username"
+                    required
+                >
+
+
+                <label for="wardenPassword">Password</label>
+
+                <input
+                    type="password"
+                    id="wardenPassword"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                    required
+                >
+
+
+                <button type="submit" class="primary-btn full-btn">
+                    Secure Login →
+                </button>
+
+            </form>
+
+            <p id="loginError" role="alert"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- WARDEN DASHBOARD -->
+
+    <section class="section hidden" id="wardenDashboard">
+
+        <div class="dashboard-header">
+
+            <div>
+                <h2>Warden Dashboard</h2>
+                <p>Manage student outpass requests</p>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn" type="button">
+                Logout
+            </button>
+
+        </div>
+
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <p>Total Requests</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending</p>
+                <h2 id="pendingCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Approved</p>
+                <h2 id="approvedCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Rejected</p>
+                <h2 id="rejectedCount">0</h2>
+            </div>
+
+        </div>
+
+
+        <div class="requests-container">
+
+            <h3>Student Requests</h3>
+
+            <div id="requestsList">
+                <p>Loading requests...</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GUARD VERIFICATION -->
+
+    <section class="section hidden" id="guardSection">
+
+        <div class="form-card center">
+
+            <button class="back-btn" type="button" data-back="homeSection">
+                ← Back
+            </button>
+
+            <h2>Guard Verification</h2>
+
+            <p class="subtitle">
+                Scan a student's QR code to verify their outpass.
+            </p>
+
+            <div id="reader"></div>
+
+            <div id="guardResult" aria-live="polite"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© Smart Hostel Outpass System</p>
+        <p>Developed by Shivam,yash,lalit,aarush,ayush </p>
+
+        <button class="footer-link" id="guardBtn" type="button">
+            Guard Verification
+        </button>
+
+       
+<p>
+  Developed by
+  <a href="https://www.instagram.com/unseenavnish/"
+     target="_blank"
+     rel="noopener noreferrer">
+    Avnish Kumar ↗
+  </a>
+</p>
+
+    </footer>
+
+
+    <!-- QR LIBRARIES -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+
+    <script type="module" src="app.js"></script>
+
+</body>
+
+</html>
