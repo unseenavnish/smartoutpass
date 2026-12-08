@@ -32,10 +32,15 @@ The complete project report is available in the repository as a PDF file.
 ## Project Team
 
 1.SHIVAM RAJ (B4-69, 2601760) 
+
 2.AVNISH KUMAR (B4-19,2600819) 
+
 3.YASH RAJ(B4-08,2602215) 
+
 4.AARUSH NIRWAN(B4-09, 2602013) 
+
 5.LALIT DHANGAR(B4-28,2601904) 
+
 6.AYUSH TRIPATHI(B4-63, 2602238)
 
 
