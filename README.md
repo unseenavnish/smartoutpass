@@ -6,7 +6,7 @@ Institution: Greater Noida Institute of Technology (GNIOT), Greater Noida (Affil
 Project Mentor: Ms Ritu Chaudhary (Assistant Professor, ECE Department)
 
 ## Live Interactive Dashboard
-[🌐 Visit SmartOutpass Website](https://smartoutpass.web.app)
+🌐 **Live Website:** [https://smartoutpass.web.app](https://smartoutpass.web.app)
 
 ## Features
 
